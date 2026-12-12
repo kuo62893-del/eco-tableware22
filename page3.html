@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11191e">
+  <meta name="description" content="第 3 區：先閱讀不鏽鋼知識，再回答一道題目。">
+  <title>第 3 區｜不鏽鋼迷宮知識闖關</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #11191e;
+  --bg-soft: #172127;
+  --panel: rgba(28, 40, 47, .9);
+  --panel-strong: #202e35;
+  --steel: #d7e0e2;
+  --muted: #9eafb5;
+  --dim: #6d8189;
+  --line: rgba(192, 211, 216, .15);
+  --orange: #f28b48;
+  --orange-soft: rgba(242, 139, 72, .13);
+  --teal: #63c9c0;
+  --green: #72d2a0;
+  --red: #ffad78;
+  --shadow: 0 24px 70px rgba(0, 0, 0, .24);
+  font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--steel);
+  background: radial-gradient(ellipse at 86% -10%, rgba(93, 128, 139, .18), transparent 34rem),
+              radial-gradient(ellipse at 4% 48%, rgba(242, 139, 72, .07), transparent 30rem), var(--bg);
+  line-height: 1.7;
+}
+a { color: inherit; }
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+.site-header {
+  height: 78px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 clamp(20px, 5vw, 72px); border-bottom: 1px solid var(--line);
+  background: rgba(17, 25, 30, .86); backdrop-filter: blur(14px);
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; letter-spacing: .04em; }
+.brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(242, 139, 72, .7); border-radius: 11px; color: var(--orange); font-size: 13px; letter-spacing: -.04em; box-shadow: inset 0 0 14px rgba(242, 139, 72, .1); }
+.brand-sub { display: block; margin-top: -5px; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: .13em; }
+.header-note, .header-link { color: var(--muted); font-size: 13px; text-decoration: none; }
+.header-link:hover, .text-link:hover { color: var(--orange); }
+.home-main { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+.home-hero { min-height: 510px; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; padding: 42px 6% 28px; }
+.hero-copy { position: relative; z-index: 1; }
+.eyebrow { color: var(--orange); font-size: 11px; font-weight: 800; letter-spacing: .18em; margin: 0 0 14px; }
+.eyebrow-line { display: inline-block; width: 27px; height: 1px; vertical-align: middle; margin: 0 9px 3px 0; background: var(--orange); }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 20px; font-size: clamp(40px, 6.1vw, 68px); line-height: 1.17; letter-spacing: -.045em; }
+h1 span { color: #aebfc4; }
+.hero-lead { max-width: 500px; margin-bottom: 29px; color: var(--muted); font-size: 17px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 48px; padding: 0 22px; border: 1px solid var(--line); border-radius: 12px; color: var(--steel); background: #26353c; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+.button:hover { transform: translateY(-2px); border-color: rgba(242, 139, 72, .65); }
+.button-primary { border-color: transparent; color: #1a1714; background: linear-gradient(135deg, #ffa55f, #e97837); box-shadow: 0 10px 28px rgba(221, 113, 49, .2); }
+.button-primary:hover { background: linear-gradient(135deg, #ffb879, #f28b48); }
+.button-large { min-height: 56px; padding-inline: 25px; }
+.button-muted { color: var(--muted); }
+.hero-object { position: relative; display: grid; place-items: center; min-height: 350px; overflow: hidden; }
+.hero-object::before { content: ""; position: absolute; width: 330px; height: 330px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.14), rgba(142,165,172,.04) 54%, transparent 70%); filter: blur(4px); }
+.steel-ring { position: absolute; border: 1px solid rgba(208, 225, 229, .48); border-radius: 50%; transform: rotate(-25deg) skewX(-12deg); box-shadow: 0 0 36px rgba(203, 223, 228, .12), inset 0 0 28px rgba(203, 223, 228, .1); }
+.ring-one { width: 250px; height: 310px; background: linear-gradient(115deg, rgba(225,239,242,.14), rgba(67,86,94,.03) 30%, rgba(187,204,208,.18) 52%, rgba(28,44,51,.1)); }
+.ring-two { width: 212px; height: 272px; border-color: rgba(242, 139, 72, .42); transform: rotate(26deg) skewX(-13deg); }
+.hero-number { position: relative; z-index: 1; color: rgba(236, 244, 245, .9); font-size: 64px; font-weight: 300; letter-spacing: -.08em; text-shadow: 0 0 30px rgba(255,255,255,.18); }
+.hero-number span { display: block; color: var(--orange); font-size: 10px; font-weight: 800; letter-spacing: .27em; text-align: center; }
+.hero-glint { position: absolute; width: 1px; height: 220px; background: linear-gradient(transparent, rgba(255,255,255,.8), transparent); transform: rotate(34deg) translateX(-22px); opacity: .55; }
+.route-section { padding: 36px 6% 65px; border-top: 1px solid var(--line); }
+.section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 18px; }
+.section-heading .eyebrow { margin-bottom: 4px; }
+.section-heading h2 { margin: 0; font-size: 24px; }
+.section-heading > p { margin: 0; color: var(--muted); font-size: 13px; }
+.route-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.route-card { position: relative; min-height: 135px; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(145deg, rgba(39,55,63,.9), rgba(24,34,40,.8)); text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
+.route-card:hover { transform: translateY(-4px); border-color: rgba(242, 139, 72, .58); }
+.route-index { color: var(--orange); font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+.route-title { max-width: 155px; font-size: 14px; font-weight: 700; line-height: 1.45; }
+.route-arrow { position: absolute; right: 15px; bottom: 12px; color: var(--dim); }
+.route-card-final { border-color: rgba(242, 139, 72, .28); background: linear-gradient(145deg, rgba(90,61,43,.4), rgba(24,34,40,.8)); }
+.source-note { margin: 15px 0 0; color: var(--dim); font-size: 12px; }
+.site-footer { display: flex; justify-content: space-between; padding: 20px clamp(20px, 5vw, 72px); border-top: 1px solid var(--line); color: var(--dim); font-size: 12px; }
+/* Lesson pages */
+.lesson-main { width: min(900px, calc(100% - 36px)); margin: 0 auto; padding: 30px 0 68px; }
+.crumbs { display: flex; align-items: center; gap: 9px; margin-bottom: 18px; color: var(--dim); font-size: 12px; }
+.crumbs a { text-decoration: none; }
+.progress-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; color: var(--muted); font-size: 12px; }
+.progress-track { width: 100%; height: 5px; margin-bottom: 30px; overflow: hidden; border-radius: 9px; background: #2a383e; }
+.progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--orange), #ffc17f); transition: width .4s ease; }
+.lesson-hero { position: relative; overflow: hidden; padding: clamp(24px, 5vw, 42px); border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(120deg, rgba(43,59,67,.98), rgba(26,37,43,.94)); box-shadow: var(--shadow); }
+.lesson-hero::after { content: attr(data-number); position: absolute; right: 5%; top: 10px; color: rgba(223,237,240,.055); font-size: clamp(100px, 20vw, 190px); font-weight: 900; line-height: 1; pointer-events: none; }
+.lesson-hero > * { position: relative; z-index: 1; }
+.lesson-hero h1 { max-width: 700px; margin: 0 0 13px; font-size: clamp(31px, 5vw, 49px); }
+.lesson-intro { max-width: 700px; margin-bottom: 0; color: #b7c6ca; font-size: 16px; }
+.final-encouragement { margin: 0 0 20px; padding: 13px 17px; border: 1px solid rgba(242,139,72,.35); border-radius: 13px; color: #ffd0ad; background: var(--orange-soft); font-weight: 700; }
+.section-label { display: flex; align-items: center; gap: 10px; margin: 33px 0 14px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.section-label::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+.knowledge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.knowledge-card { min-height: 150px; padding: 19px; border: 1px solid var(--line); border-radius: 15px; background: rgba(25,36,42,.86); }
+.knowledge-card-wide { grid-column: 1 / -1; }
+.fact-number { display: block; margin-bottom: 5px; color: var(--orange); font-size: 30px; font-weight: 800; line-height: 1.2; letter-spacing: -.04em; }
+.fact-label { display: block; margin-bottom: 8px; color: var(--steel); font-size: 13px; font-weight: 700; }
+.knowledge-card p { margin: 0; color: var(--muted); font-size: 14px; }
+.knowledge-card .source-tag { display: inline-block; margin-top: 12px; color: var(--teal); font-size: 11px; text-decoration: none; }
+.knowledge-card .source-tag:hover { text-decoration: underline; }
+.callout { margin-top: 13px; padding: 15px 17px; border-left: 3px solid var(--teal); border-radius: 0 12px 12px 0; color: #c0d1d4; background: rgba(99,201,192,.08); font-size: 13px; }
+.read-action { display: flex; justify-content: center; padding: 24px 0 5px; }
+.quiz-panel { margin-top: 28px; padding: clamp(20px, 4vw, 34px); border: 1px solid rgba(242,139,72,.32); border-radius: 20px; background: linear-gradient(145deg, rgba(39,49,53,.98), rgba(28,36,40,.97)); box-shadow: var(--shadow); }
+.quiz-panel[hidden] { display: none; }
+.quiz-kicker { margin: 0 0 8px; color: var(--orange); font-size: 11px; font-weight: 800; letter-spacing: .14em; }
+.quiz-panel h2 { margin: 0 0 20px; font-size: clamp(21px, 3vw, 28px); line-height: 1.4; }
+.answer-list { display: grid; gap: 9px; margin: 0 0 19px; padding: 0; border: 0; }
+.answer-option { position: relative; }
+.answer-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.answer-option label { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 11px 15px; border: 1px solid var(--line); border-radius: 12px; color: #cbd6d9; background: rgba(16,25,29,.5); cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.answer-option label::before { content: ""; flex: 0 0 17px; width: 17px; height: 17px; border: 1px solid #81939a; border-radius: 50%; box-shadow: inset 0 0 0 4px transparent; }
+.answer-option input:checked + label { border-color: var(--orange); background: rgba(242,139,72,.11); }
+.answer-option input:checked + label::before { border-color: var(--orange); background: var(--orange); box-shadow: inset 0 0 0 4px #273239; }
+.answer-option input:focus-visible + label { outline: 3px solid var(--teal); outline-offset: 3px; }
+.answer-option label:hover { border-color: rgba(215,224,226,.42); }
+.quiz-actions { display: flex; align-items: center; gap: 14px; }
+.quiz-hint { min-height: 1.4em; margin: 0; color: var(--muted); font-size: 12px; }
+.feedback { margin-top: 21px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: #182329; }
+.feedback[hidden] { display: none; }
+.feedback.is-correct { border-color: rgba(114,210,160,.5); background: rgba(44,93,70,.16); }
+.feedback.is-wrong { border-color: rgba(242,139,72,.45); background: rgba(120,73,43,.17); }
+.feedback-title { margin: 0 0 8px; font-size: 19px; font-weight: 800; }
+.is-correct .feedback-title { color: var(--green); }
+.is-wrong .feedback-title { color: #ffc28e; }
+.feedback-copy { margin: 0 0 14px; color: #bdcace; font-size: 14px; }
+.feedback-source { margin: -4px 0 17px; color: var(--dim); font-size: 12px; }
+.feedback-next { width: 100%; }
+.complete-note { display: grid; justify-items: center; gap: 12px; margin: 18px 0 0; padding: 18px; border: 1px solid var(--line); border-radius: 13px; background: rgba(114,210,160,.08); color: var(--green); text-align: center; font-weight: 700; }
+.complete-note p { margin: 0; }
+.source-list { display: flex; flex-wrap: wrap; gap: 8px 15px; margin-top: 18px; }
+.source-list a { color: var(--dim); font-size: 11px; text-decoration: none; }
+.source-list a:hover { color: var(--teal); text-decoration: underline; }
+/* Exhibit */
+.exhibit-main { width: min(1100px, calc(100% - 36px)); margin: 0 auto; padding: 34px 0 60px; }
+.exhibit-top { margin-bottom: 22px; }
+.exhibit-top h1 { margin: 0 0 10px; font-size: clamp(32px, 5vw, 52px); }
+.exhibit-top p { max-width: 700px; color: var(--muted); }
+.viewer-wrap { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(180deg, #26343a, #11191e); box-shadow: var(--shadow); }
+model-viewer { width: 100%; height: min(68vh, 650px); min-height: 390px; --poster-color: #1b272d; background: radial-gradient(ellipse at center, #34434a, #172127 72%); }
+.viewer-caption { display: flex; justify-content: space-between; gap: 12px; padding: 14px 18px; color: var(--muted); font-size: 12px; }
+.exhibit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 17px; }
+.exhibit-note { margin-top: 18px; padding: 15px 18px; border: 1px solid var(--line); border-radius: 13px; color: var(--muted); font-size: 13px; }
+@media (max-width: 760px) {
+  .site-header { height: 68px; }
+  .home-hero { min-height: 0; grid-template-columns: 1fr; padding: 50px 2% 26px; }
+  .hero-object { min-height: 230px; margin-top: 4px; }
+  .hero-object::before { width: 245px; height: 245px; }
+  .ring-one { width: 170px; height: 220px; }
+  .ring-two { width: 146px; height: 190px; }
+  .hero-number { font-size: 48px; }
+  .route-section { padding: 26px 2% 44px; }
+  .section-heading { align-items: start; flex-direction: column; gap: 4px; }
+  .route-grid { grid-template-columns: repeat(2, 1fr); }
+  .route-card { min-height: 112px; }
+  .route-card-final { grid-column: span 2; }
+  .site-footer { flex-direction: column; gap: 5px; }
+  .knowledge-grid { grid-template-columns: 1fr; }
+  .knowledge-card-wide { grid-column: auto; }
+  .lesson-main { padding-top: 20px; }
+  .quiz-actions { align-items: stretch; flex-direction: column; }
+  .quiz-actions .button { width: 100%; }
+  .viewer-caption { flex-direction: column; gap: 2px; }
+  model-viewer { min-height: 360px; height: 58vh; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+  </style>
+</head>
+<body data-page="3">
+  <header class="site-header">
+    <span class="brand"><span class="brand-mark">SS</span><span>不鏽鋼迷宮<span class="brand-sub">知識闖關</span></span></span>
+    <span class="header-note">展區 03｜知識＋問答</span>
+  </header>
+  <main id="lesson-app" class="lesson-main"><noscript>此互動頁面需要開啟 JavaScript 才能作答。</noscript></main>
+  <footer class="site-footer"><span>不鏽鋼迷宮知識闖關</span><span>先讀知識，再回答本區題目</span></footer>
+  <script>
+const content = {
+  1: {
+    title: '一次性餐具與源頭減量',
+    intro: '一次性餐具使用時間很短，製造、運送與廢棄卻都會消耗資源。先看懂資料的年份與政策範圍，再來回答問題。',
+    cards: [
+      { number: '2,200萬', label: '套／日｜2001 年歷史估計', text: '環保署在 2001 年新聞稿引用的估計：台灣平均每日約產生 2,200 萬套廢餐具。這是歷史資料，不能直接當成今天的統計。', source: '環保署歷史新聞稿', href: 'https://enews.moenv.gov.tw/moenv-news/zh-tw/News/13098' },
+      { number: '86.6%', label: '支持免洗餐具限用｜2006 年民調', text: '2006 年調查中，86.6% 受訪者支持免洗餐具限用政策。這反映當時的民意，不是最新民調。', source: '環保署民調新聞稿', href: 'https://enews.moenv.gov.tw/moenv-news/zh-tw/News/10781' },
+      { number: '8 類', label: '現行公告的管制對象類別', text: '環境部公告列出多類管制對象；依場域與用途，塑膠免洗餐具及內用各類材質免洗餐具的限制範圍不同，不能簡化成「所有地方一律禁用所有免洗餐具」。', source: '環境部現行法規', href: 'https://oaout.moenv.gov.tw/law/LawContent.aspx?id=GL006481', wide: true }
+    ],
+    callout: '源頭減量的重點是減少一次性用品的需求；校園若改用可重複清洗餐具，也要搭配清洗與衛生管理。',
+    question: '依環保署 2001 年資料，當時台灣每日約產生多少套廢免洗餐具？',
+    options: ['5,000 萬套', '1,000 萬套', '2,200 萬套', '800 萬套'], answer: 2,
+    correct: '答對了！環保署 2001 年資料記載，當時估計每日約 2,200 萬套。記得這是歷史估計，不代表現在的每日數字。',
+    wrong: [
+      '這個數字高於題目引用的歷史估計。2001 年環保署資料記載的數字約為 2,200 萬套。',
+      '再想想看：題目引用的 2001 年環保署資料估計約為 2,200 萬套。',
+      '',
+      '這個數字低於題目引用的歷史估計。2001 年環保署資料記載的數字約為 2,200 萬套。'
+    ],
+    correctExplanation: '資料來源是環保署 2001 年新聞稿。這個數字適合用來理解當時一次性餐具議題的規模；若要描述現況，應另找更新且口徑一致的統計。',
+    sources: [{label:'2001 年廢餐具估計',href:'https://enews.moenv.gov.tw/moenv-news/zh-tw/News/13098'},{label:'現行免洗餐具管制公告',href:'https://oaout.moenv.gov.tw/law/LawContent.aspx?id=GL006481'}]
+  },
+  2: {
+    title: '自備餐具與校園行動',
+    intro: '自備餐具能讓外食少用一次性用品。這一站的比例來自環保署 2006 年調查，請把年份和調查對象一起記住。',
+    cards: [
+      { number: '96.2%', label: '自備餐具者最常帶筷子｜2006 年民調', text: '在表示會自備餐具的受訪者中，96.2% 會攜帶筷子。這個比例的分母是「會自備餐具的受訪者」，不是全台人口。', source: '環保署民調新聞稿', href: 'https://enews.moenv.gov.tw/moenv-news/zh-tw/News/10781' },
+      { number: '55.2%', label: '攜帶湯匙｜同一份 2006 年民調', text: '同一調查中，55.2% 的自備餐具者會帶湯匙；其他餐具類別的攜帶比例各未達三成。', source: '環保署民調新聞稿', href: 'https://enews.moenv.gov.tw/moenv-news/zh-tw/News/10781' },
+      { number: '校園', label: '讓重複使用更方便', text: '自備筷子之外，校園也可以透過提供可清洗餐具、清楚標示回收歸還點，降低重複使用的麻煩。', wide: true }
+    ],
+    callout: '這份調查發布於 2006 年。網站保留原始數字作為歷史資料，不把它包裝成現況民調。',
+    question: '在環保署 2006 年民調中，會自備餐具的受訪者最常攜帶哪一種？',
+    options: ['筷子', '湯匙叉子', '便當盒', '吸管'], answer: 0,
+    correct: '答對了！在該次調查中，96.2% 的自備餐具者會帶筷子；55.2% 會帶湯匙。',
+    wrong: [
+      '',
+      '湯匙的攜帶比例為 55.2%；調查中比例最高的是筷子，達 96.2%。',
+      '這份調查中，便當盒並非攜帶比例最高的品項；96.2% 的受訪自備餐具者帶的是筷子。',
+      '吸管不是這份調查的攜帶冠軍。答案是筷子，比例為 96.2%。'
+    ],
+    correctExplanation: '上述比例來自 2006 年環保署調查，對象是表示會自備餐具的受訪者。把筷子、湯匙一起帶上，能應付更多外食情境。',
+    sources: [{label:'環保署 2006 年民調',href:'https://enews.moenv.gov.tw/moenv-news/zh-tw/News/10781'}]
+  },
+  3: {
+    title: '餐具使用與照護',
+    intro: '不鏽鋼耐用，但仍需要檢查與清潔。是否更換，除了使用時間，也要觀察餐具的實際狀態。',
+    cards: [
+      { number: '3–4 年', label: '正常使用下的更換建議', text: '食藥署轉述專家建議：不鏽鋼餐具正常使用約 3 至 4 年後可考慮換新。這是建議，不是法規規定的固定期限。', source: '食藥署 2024 年衛教', href: 'https://www.fda.gov.tw/TC/siteListContent.aspx?id=51204&sid=13694' },
+      { number: '立即檢查', label: '彎曲、破損或鏽蝕', text: '若餐具受到重大撞擊、彎曲、破損或鏽蝕，應提早更換；不要只看年數。', source: '食藥署 2024 年衛教', href: 'https://www.fda.gov.tw/TC/siteListContent.aspx?id=51204&sid=13694' },
+      { number: '首次使用前', label: '依產品標示仔細清洗', text: '食藥署提醒，新餐具第一次使用前要清洗，去除製造過程可能留下的表面殘留；日常以中性清潔劑清洗並晾乾。', source: '食藥署使用指引', href: 'https://www.fda.gov.tw/TC/sitecontent.aspx?sid=3984', wide: true }
+    ],
+    callout: '3 至 4 年是一般使用情況下的專家建議；營業用餐具磨損較快，或餐具已有損壞時，應更早更換。',
+    question: '食藥署轉述的專家建議中，不鏽鋼餐具正常使用多久後可考慮換新？',
+    options: ['沒有年限，永遠不用換', '1–2 年', '8–10 年', '3–4 年'], answer: 3,
+    correct: '答對了！正常使用約 3 至 4 年後可考慮換新；若彎曲、破損或鏽蝕，應立即更換。',
+    wrong: [
+      '耐用不代表永遠不必檢查。專家建議正常使用約 3 至 4 年後考慮換新，損壞或鏽蝕則提早更換。',
+      '食藥署轉述的建議是正常使用約 3 至 4 年後考慮換新；若已損壞則不必等到年限。',
+      '不需等到 8 至 10 年。一般建議約 3 至 4 年後評估換新，狀況不佳時立即更換。',
+      ''
+    ],
+    correctExplanation: '3 至 4 年是一般使用情境下的建議，不是強制年限。餐具若彎曲、破損或鏽蝕，應立即更換。',
+    sources: [{label:'食藥署：不鏽鋼餐具使用與更換建議',href:'https://www.fda.gov.tw/TC/siteListContent.aspx?id=51204&sid=13694'}]
+  },
+  4: {
+    title: '不鏽鋼回收循環',
+    intro: '不鏽鋼的價值不只在耐用，也在於可以回到金屬循環。讀回收率時，要分清楚「被回收」與「回到不鏽鋼」的口徑。',
+    cards: [
+      { number: '約 95%', label: '全球不鏽鋼產品的終端回收率', text: 'worldstainless 的全球生命週期資料估計，產品到達使用年限後，約 95% 的不鏽鋼被收集並回收；這是全球材料統計，不是台灣餐具專項。', source: 'worldstainless 回收資料', href: 'https://worldstainless.org/sustainability/environment/recycling/' },
+      { number: '70% + 25%', label: '回收後的去向（全球估計）', text: '約 70% 回到不鏽鋼生產循環，另約 25% 進入碳鋼或特殊鋼循環；統計口徑不同時，數字也會不同。', source: '全球不鏽鋼生命週期報告', href: 'https://worldstainless.org/wp-content/uploads/2025/02/The_Global_Life_Cycle_of_Stainless_Steels.pdf' },
+      { number: '可反覆利用', label: '回收後仍保有材料價值', text: '回收的不鏽鋼廢料會被分類後作為金屬原料。正確分類與回收，能讓合金元素繼續留在資源循環中。', source: 'worldstainless 回收資料', href: 'https://worldstainless.org/sustainability/environment/recycling/', wide: true }
+    ],
+    callout: '本題採用全球不鏽鋼產品的終端回收估計，不能直接說成「台灣每支餐具的回收率」。',
+    question: '全球不鏽鋼產品到達使用年限後，約有多少被收集並回收？',
+    options: ['50%', '90%', '30%', '95%'], answer: 3,
+    correct: '答對了！全球估計約 95% 的不鏽鋼產品在使用年限結束後被收集並回收。',
+    wrong: [
+      '50% 比全球終端回收估計低。報告估計約 95% 被收集並回收。',
+      '90% 已很接近，但這份全球生命週期資料估計約 95%。請留意它不是台灣餐具專項數字。',
+      '30% 低於全球估計。資料顯示約 95% 被收集並回收。',
+      ''
+    ],
+    correctExplanation: '全球資料估計約 95% 的不鏽鋼終端產品被回收，其中約 70% 回到不鏽鋼循環、25% 進入碳鋼或特殊鋼循環。這不是餐具單一品項或台灣地區的回收率。',
+    sources: [{label:'worldstainless：回收概況',href:'https://worldstainless.org/sustainability/environment/recycling/'},{label:'全球生命週期報告',href:'https://worldstainless.org/wp-content/uploads/2025/02/The_Global_Life_Cycle_of_Stainless_Steels.pdf'}]
+  },
+  5: {
+    title: '認識餐具材質',
+    intro: '不鏽鋼編號代表合金成分不同。選購時要同時看材質標示、產品來源與是否符合食品器具相關規範。',
+    cards: [
+      { number: '304', label: '常見的餐具用不鏽鋼', text: '食藥署衛教建議選擇 304 或 316 等 300 系列材質；304 是常見的餐具鋼材之一。', source: '食藥署材質說明', href: 'https://www.fda.gov.tw/TC/siteListContent.aspx?id=51204&sid=13694' },
+      { number: '316', label: '也是常見的 300 系列材質', text: '316 也常用於食品接觸產品。不要把它簡化稱為「醫療級」；材質用途與食品接觸安全不是同一個分類。', source: '食藥署材質說明', href: 'https://www.fda.gov.tw/TC/siteListContent.aspx?id=51204&sid=13694' },
+      { number: '看標示與來源', label: '不要只靠磁鐵或數字判斷', text: '各系列成分與特性不同，數字本身不能取代產品檢驗與法規符合性。選擇標示清楚、來源可靠並符合食品器具規範的產品。', source: '食藥署標示指引', href: 'https://www.fda.gov.tw/TC/sitecontent.aspx?sid=3984', wide: true }
+    ],
+    callout: '恭喜你來到最後一題！答完後就能前往小不鏽鋼展間，看看迷宮之外的製程空間。',
+    question: '以下哪一種是常見、也適合用於不鏽鋼餐具的材質？',
+    options: ['304', '201', '204', '430'], answer: 0,
+    correct: '答對了！304 是常見的餐具用不鏽鋼材質之一。',
+    wrong: [
+      '',
+      '201 屬於不同成分系列；本題詢問常見、適合餐具的材質，答案是 304。實際選購仍要看產品標示與法規符合性。',
+      '204 的合金成分與 304 不同。本題的答案是常見的餐具材質 304。',
+      '430 與 304 的合金成分及應用不同；本題要找常見餐具材質，答案是 304。不要只憑編號判斷產品是否安全。'
+    ],
+    correctExplanation: '食藥署建議選擇 304、316 等 300 系列餐具材質，並挑選來源清楚、標示完整且符合食品器具規範的產品。316 不是「醫療級」的同義詞。',
+    sources: [{label:'食藥署：正確選用不鏽鋼餐具',href:'https://www.fda.gov.tw/TC/siteListContent.aspx?id=51204&sid=13694'},{label:'食藥署：不鏽鋼食品容器具標示指引',href:'https://www.fda.gov.tw/TC/sitecontent.aspx?sid=3984'}]
+  }
+};
+
+const pageNumber = Number(document.body.dataset.page);
+const data = content[pageNumber];
+const nextUrl = pageNumber < 5 ? `page${pageNumber + 1}.html` : 'exhibition.html';
+const app = document.getElementById('lesson-app');
+const esc = (value) => String(value).replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+document.title = `第 ${pageNumber} 站｜${data.title}｜不鏽鋼迷宮知識闖關`;
+const cards = data.cards.map(card => `
+  <article class="knowledge-card ${card.wide ? 'knowledge-card-wide' : ''}">
+    <span class="fact-number">${esc(card.number)}</span>
+    <span class="fact-label">${esc(card.label)}</span>
+    <p>${esc(card.text)}</p>
+    ${card.href ? `<a class="source-tag" href="${esc(card.href)}" target="_blank" rel="noopener noreferrer">資料來源：${esc(card.source)} ↗</a>` : ''}
+  </article>`).join('');
+const options = data.options.map((option, index) => `
+  <div class="answer-option">
+    <input type="radio" id="answer-${index}" name="answer" value="${index}">
+    <label for="answer-${index}">${esc(option)}</label>
+  </div>`).join('');
+const sources = data.sources.map(source => `<a href="${esc(source.href)}" target="_blank" rel="noopener noreferrer">${esc(source.label)} ↗</a>`).join('');
+app.innerHTML = `
+  <div class="crumbs"><span>迷宮展區</span><span>›</span><span>知識闖關</span><span>›</span><span>第 ${pageNumber} 站</span></div>
+  <div class="progress-row"><span>知識闖關進度</span><span>${String(pageNumber).padStart(2,'0')} / 05</span></div>
+  <div class="progress-track" role="progressbar" aria-label="闖關進度" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${pageNumber}"><div class="progress-fill" style="width:${pageNumber * 20}%"></div></div>
+  ${pageNumber === 5 ? '<p class="final-encouragement">恭喜你來到最後一題！讀完知識並完成挑戰，就能前往小不鏽鋼展間。</p>' : ''}
+  <section class="lesson-hero" data-number="${String(pageNumber).padStart(2,'0')}">
+    <p class="eyebrow"><span class="eyebrow-line"></span>KNOW BEFORE YOU GO · STATION ${String(pageNumber).padStart(2,'0')}</p>
+    <h1>${esc(data.title)}</h1><p class="lesson-intro">${esc(data.intro)}</p>
+  </section>
+  <h2 class="section-label">先讀知識</h2>
+  <section class="knowledge-grid" aria-label="本關知識">${cards}</section>
+  <p class="callout">${esc(data.callout)}</p>
+  <div class="read-action"><button id="show-quiz" class="button button-primary">我已讀完，開始答題 <span aria-hidden="true">↓</span></button></div>
+  <section id="quiz-panel" class="quiz-panel" hidden aria-labelledby="question-title">
+    <p class="quiz-kicker">第 ${pageNumber} 題｜讀完知識再作答</p>
+    <h2 id="question-title">${esc(data.question)}</h2>
+    <form id="quiz-form">
+      <fieldset class="answer-list"><legend class="visually-hidden">選擇一個答案</legend>${options}</fieldset>
+      <div class="quiz-actions"><button id="submit-answer" class="button button-primary" type="submit">確認答案</button><p id="quiz-hint" class="quiz-hint" aria-live="polite"></p></div>
+    </form>
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+    <div class="source-list">${sources}</div>
+  </section>`;
+
+const showQuiz = document.getElementById('show-quiz');
+const quizPanel = document.getElementById('quiz-panel');
+showQuiz.addEventListener('click', () => {
+  quizPanel.hidden = false;
+  showQuiz.closest('.read-action').hidden = true;
+  quizPanel.scrollIntoView({behavior: 'smooth', block: 'start'});
+  document.getElementById('answer-0').focus({preventScroll: true});
+});
+
+document.getElementById('quiz-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const selected = form.querySelector('input[name="answer"]:checked');
+  const hint = document.getElementById('quiz-hint');
+  if (!selected) { hint.textContent = '先選一個答案，再確認喔。'; return; }
+  form.querySelectorAll('input').forEach(input => { input.disabled = true; });
+  document.getElementById('submit-answer').hidden = true;
+  hint.textContent = '';
+  const selectedIndex = Number(selected.value);
+  const isCorrect = selectedIndex === data.answer;
+  const feedback = document.getElementById('feedback');
+  feedback.hidden = false;
+  feedback.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+  const heading = pageNumber === 5 ? (isCorrect ? '完成最後一題，太棒了！' : '答完最後一題了，謝謝你完成挑戰！') : (isCorrect ? '答對了！' : '沒關係，繼續認識答案。');
+  const copy = isCorrect ? data.correct : `${data.wrong[selectedIndex]} ${data.correctExplanation}`;
+  const nextAction = pageNumber === 5
+    ? `<a class="button button-primary feedback-next" href="${nextUrl}">完成挑戰，前往小不鏽鋼展間 <span aria-hidden="true">→</span></a>`
+    : `<button class="button button-primary feedback-next" id="continue-maze" type="button">繼續前往迷宮探索 <span aria-hidden="true">→</span></button>`;
+  feedback.innerHTML = `<h3 class="feedback-title">${esc(heading)}</h3><p class="feedback-copy">${esc(copy)}</p><p class="feedback-source">答案：${esc(data.options[data.answer])}</p>${nextAction}`;
+  if (pageNumber < 5) {
+    feedback.querySelector('#continue-maze').addEventListener('click', () => {
+      window.close();
+      window.setTimeout(() => {
+        if (window.closed) return;
+        if (window.history.length > 1) {
+          let pageLeft = false;
+          window.addEventListener('pagehide', () => { pageLeft = true; }, {once: true});
+          window.history.back();
+          window.setTimeout(() => {
+            if (!pageLeft) {
+              app.innerHTML = '<section class="complete-note"><p>此瀏覽器不允許網頁自動關閉。請按瀏覽器的「上一頁」返回迷宮；若沒有上一頁，請手動關閉此分頁。</p><button class="button button-primary" type="button" id="return-maze">返回上一頁</button></section>';
+              document.getElementById('return-maze').addEventListener('click', () => window.history.back());
+            }
+          }, 700);
+        } else {
+          app.innerHTML = '<section class="complete-note"><p>此瀏覽器不允許網頁自動關閉。請按瀏覽器的「上一頁」返回迷宮；若沒有上一頁，請手動關閉此分頁。</p><button class="button button-primary" type="button" id="return-maze">返回上一頁</button></section>';
+          document.getElementById('return-maze').addEventListener('click', () => window.history.back());
+        }
+      }, 150);
+    });
+  }
+  feedback.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+});
+
+  </script>
+</body>
+</html>
